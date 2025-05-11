@@ -3,6 +3,22 @@
   src: 
   url('fonts/Renogare.ttf') format('truetype');
 }
+@media (min-width: 800px) {
+  #particlesCanvas {
+  margin: 20px 20px 20px 0;
+  }
+}
+
+@media (max-width: 800px) {
+  .window-frame {
+    flex-direction: column;
+    align-items: center;
+    html {
+    font-size: 50%;
+    }
+  }
+}
+
 
 h1 {
   color: #fff;
@@ -173,7 +189,6 @@ input[type="checkbox"]:hover {
 #particlesCanvas {
   border: 1px solid white;
   background-color: #141414;
-  margin: 20px 20px 20px 0;
   border-radius: 10px;
 
 }

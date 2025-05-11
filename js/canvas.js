@@ -1,8 +1,20 @@
 import { resetVelocities } from './particles.js';
 
 export function setUpParticlesCanvas(canvas, p_list){
-  canvas.height = window.innerHeight - 120 -40;
+
+  canvas.height = window.innerHeight - 120 - 40;
   canvas.width = canvas.height + 200;
+
+  var criticalWidth = 1300;
+  var smartphoneWidth = 810;
+  if( window.innerWidth < smartphoneWidth){
+    canvas.width = window.innerWidth;
+  }
+  else if(window.innerWidth < criticalWidth){
+    canvas.width = window.innerWidth - 600;
+  }
+
+
 
 
   canvas.addEventListener('click', function(event) {

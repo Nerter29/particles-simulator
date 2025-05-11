@@ -33,7 +33,7 @@ function animateParticles(){ // main loop
     
 
     for (let p of p_list) {
-        if(mousePos[0] < 0 ){
+        if(mousePos[0] < -20 ||mousePos[1] < -20){
             mousePos = [canvas_size[0] / 2,canvas_size[1] / 2];
         }
 
