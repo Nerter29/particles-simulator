@@ -26,9 +26,16 @@ window.eraseDrawing = eraseDrawing;
 
 
 
+let lastTime = performance.now();
+
+function animateParticles(currentTime){ // main loop
+
+    const deltaTime = (currentTime - lastTime) / 1000;
+    lastTime = currentTime;
+    const fpsReference = 60;
+    const frameFactor = deltaTime * fpsReference;
 
 
-function animateParticles(){ // main loop
     particlesCtx.clearRect( 0, 0, canvas_size[0], canvas_size[1]);
     
 
@@ -37,13 +44,13 @@ function animateParticles(){ // main loop
             mousePos = [canvas_size[0] / 2,canvas_size[1] / 2];
         }
 
-        p.accelerate_to_cursor(mousePos)
+        p.accelerate_to_cursor(mousePos, frameFactor)
         p.bounce_on_borders(canvas_size, lineInputs[9].value);
-        p.update();
+        p.update(frameFactor);
         p.draw(particlesCtx);
     }
 
-    requestAnimationFrame(() => animateParticles());
+    requestAnimationFrame(animateParticles);
 }
 
 
@@ -89,5 +96,5 @@ setUpInputs(lineInputs, baseShapeValues);
 
 
 setTimeout(() => {
-    animateParticles();
+    animateParticles(performance.now());
 }, 0);
