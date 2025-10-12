@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8">
     <title>Particles Simulator</title>
-    <link rel="stylesheet" href="style.css?v=1.0.1">
+    <link rel="stylesheet" href="style.css?v=1.0.2">
     <link rel="icon" type="image/vnd.icon" href="/assets/images/N_Logo_zoomed.ico">
   </head>
-  <div id="banner-container"></div>
-
   <body>
+    <div id="banner-container"></div>
+
     <div class="window-frame">
-      <div class="settingsFrame", id="settingsFrame">
+      <div class="settingsFrame" id="settingsFrame">
         <div class="buttonFrame">
           <button class="button big" onclick="createParticles()">Create</button>
           <button class="button medium" onclick="resetParticles()">Reset</button>
@@ -22,10 +22,10 @@
             <h1>Base shape :</h1>
   
             <label class="checkbox-row">
-              <input type="checkbox" id="randomBox"class="exclusiveBox">
+              <input type="checkbox" id="randomBox" class="exclusiveBox">
               <span class="chackboxText">Random</span></label>
             <label class="checkbox-row">
-              <input type="checkbox" id="lineBox"class="exclusiveBox">
+              <input type="checkbox" id="lineBox" class="exclusiveBox">
               <span class="chackboxText">Line</span>
               <span class="chackboxInputText">Length</span><input type="text" class="line-input"></label>
             <label class="checkbox-row">
@@ -33,15 +33,15 @@
               <span class="chackboxText">Circle</span>
               <span class="chackboxInputText">Radius</span><input type="text" class="line-input"></label>
             <label class="checkbox-row">
-              <input type="checkbox" id="spiralBox"class="exclusiveBox">
+              <input type="checkbox" id="spiralBox" class="exclusiveBox">
               <span class="chackboxText">Spiral</span>
               <span class="chackboxInputText">Radius</span><input type="text" class="line-input"></label>
             <label class="checkbox-row">
-              <input type="checkbox" id="squareBox"class="exclusiveBox">
+              <input type="checkbox" id="squareBox" class="exclusiveBox">
               <span class="chackboxText">Square</span>
               <span class="chackboxInputText">Length</span><input type="text" class="line-input"></label>
             <label class="checkbox-row">
-              <input type="checkbox" id="drawingBox"class="exclusiveBox">
+              <input type="checkbox" id="drawingBox" class="exclusiveBox">
               <span class="chackboxText">Drawing :</span>
             </label>
             <canvas id="drawingCanvas"></canvas>

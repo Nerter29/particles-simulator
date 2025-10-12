@@ -20,13 +20,13 @@ class Particle{
         ctx.fill();
 
     }
-    accelerate_to_cursor(mousePos){
+    accelerate_to_cursor(mousePos, frameFactor){
         const dx = this.x - mousePos[0];
         const dy = this.y - mousePos[1];
         const total_distance = Math.sqrt(Math.pow(dx, 2) + Math.pow(dy, 2))//Math.abs(dx) + Math.abs(dy)
         let direction = normalize([-dx / total_distance, -dy / total_distance]);
-        this.vx += direction[0] * this.acceleration;
-        this.vy += direction[1] * this.acceleration
+        this.vx += direction[0] * this.acceleration * frameFactor;
+        this.vy += direction[1] * this.acceleration * frameFactor
         /*
         this.vx = Math.max(-max_speed, Math.min(max_speed, this.vx)); //clamp
         this.vy = Math.max(-max_speed, Math.min(max_speed, this.vy));
@@ -40,9 +40,9 @@ class Particle{
 
 
     }
-    update(){
-        this.x += this.vx;
-        this.y += this.vy;
+    update(frameFactor){
+        this.x += this.vx * frameFactor;
+        this.y += this.vy * frameFactor;
 
     }
 }
